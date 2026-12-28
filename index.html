@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AURA & CRUMB | Modern Artisanal Goods</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Playfair Display -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#faf8f5',
+                            100: '#f3eee7',
+                            200: '#e5dacb',
+                            500: '#a68256',
+                            600: '#8c6940',
+                            800: '#4a3723',
+                            900: '#291e13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-brand-50 text-stone-800 font-sans antialiased selection:bg-brand-200 selection:text-brand-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Sticky Navigation Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-stone-200 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-4">
+                
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-2.5 group flex-shrink-0">
+                    <div class="w-10 h-10 bg-brand-900 text-brand-50 rounded-xl flex items-center justify-center font-serif text-xl font-bold shadow-sm group-hover:bg-brand-600 transition-colors">
+                        A
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl font-bold tracking-tight text-stone-900 block leading-none">AURA & CRUMB</span>
+                        <span class="text-[10px] uppercase tracking-widest text-stone-500 font-medium">Curated Essentials</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Bar -->
+                <div class="hidden md:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full">
+                        <input type="text" id="desktop-search" placeholder="Search sourdough, linen, ceramics..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-stone-100 border border-transparent focus:bg-white focus:border-brand-500 focus:ring-2 focus:ring-brand-200 rounded-full text-sm transition-all outline-none">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                    </div>
+                </div>
+
+                <!-- Right Actions: Cart Button -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCartDrawer(true)" class="relative p-3 bg-stone-100 hover:bg-brand-100 text-stone-800 rounded-full transition-colors flex items-center gap-2 group" aria-label="Open Shopping Cart">
+                        <i class="fa-solid fa-bag-shopping text-lg group-hover:text-brand-600 transition-colors"></i>
+                        <span class="hidden sm:inline text-sm font-medium">Cart</span>
+                        <span id="cart-badge" class="bg-brand-900 text-white text-xs font-bold px-2 py-0.5 rounded-full transition-transform">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="md:hidden pb-4">
+                <div class="relative w-full">
+                    <input type="text" id="mobile-search" placeholder="Search products..." 
+                        class="w-full pl-10 pr-4 py-2 bg-stone-100 border border-transparent focus:bg-white focus:border-brand-500 rounded-full text-sm outline-none">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400 text-sm"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Banner Section -->
+    <section class="relative bg-brand-900 text-white overflow-hidden">
+        <!-- Decorative Background Pattern / Image -->
+        <div class="absolute inset-0 opacity-30">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1920&q=80" 
+                 alt="Artisanal Bakery and Goods" 
+                 onerror="this.src='https://placehold.co/1920x800/291e13/faf8f5?text=Artisanal+Collection'"
+                 class="w-full h-full object-cover object-center">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-r from-brand-900 via-brand-900/80 to-transparent"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="max-w-2xl">
+                <span class="inline-block py-1 px-3 rounded-full bg-brand-500/20 border border-brand-500/40 text-brand-200 text-xs font-semibold uppercase tracking-widest mb-4">
+                    Small Batch • Handcrafted Daily
+                </span>
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-6">
+                    Elevated Goods for Slow Living.
+                </h1>
+                <p class="text-base sm:text-lg text-stone-300 mb-8 leading-relaxed max-w-xl">
+                    Discover our seasonal collection of naturally leavened baked goods, organic heavyweight apparel, and hand-thrown stoneware crafted by independent artisans.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#catalog" class="px-7 py-3.5 bg-brand-500 hover:bg-brand-600 text-white font-medium rounded-full shadow-lg shadow-brand-900/50 transition-all transform hover:-translate-y-0.5">
+                        Explore Collection
+                    </a>
+                    <button onclick="filterByCategory('Bakery')" class="px-7 py-3.5 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white border border-white/20 font-medium rounded-full transition-all">
+                        Fresh Bakery
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Catalog Section -->
+    <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        
+        <!-- Section Header & Category Filter Pills -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-stone-900">Curated Catalog</h2>
+                <p class="text-stone-500 mt-1 text-sm sm:text-base">Thoughtfully sourced and crafted in limited quantities.</p>
+            </div>
+
+            <!-- Category Filters -->
+            <div id="category-filters" class="flex flex-wrap gap-2">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+
+        <!-- Active Filter / Search Status -->
+        <div id="filter-status" class="hidden mb-6 flex items-center justify-between bg-white px-4 py-3 rounded-xl border border-stone-200 text-sm">
+            <span id="filter-status-text" class="text-stone-600"></span>
+            <button onclick="resetFilters()" class="text-brand-600 hover:text-brand-800 font-medium underline">Clear filters</button>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
+            <!-- Product Cards rendered dynamically via JS -->
+        </div>
+
+        <!-- Empty State (Hidden by default) -->
+        <div id="empty-state" class="hidden text-center py-20 bg-white rounded-3xl border border-stone-200">
+            <div class="w-16 h-16 bg-stone-100 text-stone-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                <i class="fa-solid fa-box-open"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-stone-900 mb-2">No products found</h3>
+            <p class="text-stone-500 text-sm max-w-md mx-auto mb-6">We couldn't find any items matching your current search or category selection.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 bg-brand-900 text-white text-sm font-medium rounded-full hover:bg-brand-800 transition-colors">
+                View All Products
+            </button>
+        </div>
+    </main>
+
+    <!-- Value Proposition Footer Banner -->
+    <section class="bg-brand-100 border-t border-brand-200 py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div class="p-4">
+                <div class="w-12 h-12 bg-white text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm text-xl">
+                    <i class="fa-solid fa-wheat-awn"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-stone-900 mb-1">100% Organic & Local</h3>
+                <p class="text-sm text-stone-600">Sourced directly from regenerative farms and ethical textile mills.</p>
+            </div>
+            <div class="p-4">
+                <div class="w-12 h-12 bg-white text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm text-xl">
+                    <i class="fa-solid fa-truck-fast"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-stone-900 mb-1">Same-Day Local Courier</h3>
+                <p class="text-sm text-stone-600">Baked fresh at dawn and delivered straight to your doorstep.</p>
+            </div>
+            <div class="p-4">
+                <div class="w-12 h-12 bg-white text-brand-600 rounded-2xl flex items-center justify-center mx-auto mb-4 shadow-sm text-xl">
+                    <i class="fa-solid fa-box-heart"></i>
+                </div>
+                <h3 class="font-serif text-lg font-bold text-stone-900 mb-1">Plastic-Free Packaging</h3>
+                <p class="text-sm text-stone-600">Compostable kraft wraps and reusable linen totes for every order.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-12 text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 bg-brand-500 text-white rounded-lg flex items-center justify-center font-serif font-bold">A</div>
+                <span class="font-serif text-lg font-bold text-white">AURA & CRUMB</span>
+            </div>
+            <p class="text-xs text-stone-500">&copy; 2026 Aura & Crumb Artisanal Goods. Template ready for customization.</p>
+            <div class="flex gap-5 text-lg">
+                <a href="#" class="hover:text-white transition-colors" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-white transition-colors" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" class="hover:text-white transition-colors" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ========================================== -->
+    <!-- PRODUCT QUICK-VIEW MODAL                   -->
+    <!-- ========================================== -->
+    <div id="quickview-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6">
+        <!-- Backdrop -->
+        <div onclick="closeQuickView()" class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Modal Content -->
+        <div class="relative bg-white rounded-3xl max-w-3xl w-full overflow-hidden shadow-2xl z-10 grid grid-cols-1 md:grid-cols-2 animate-[fadeIn_0.2s_ease-out]">
+            <button onclick="closeQuickView()" class="absolute top-4 right-4 z-20 w-9 h-9 bg-white/90 hover:bg-stone-100 text-stone-800 rounded-full flex items-center justify-center shadow-md transition-colors" aria-label="Close modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Product Image -->
+            <div class="bg-stone-100 h-72 md:h-full relative">
+                <img id="qv-image" src="" alt="" class="w-full h-full object-cover">
+                <span id="qv-badge" class="absolute top-4 left-4 bg-brand-900 text-white text-xs font-semibold px-3 py-1 rounded-full"></span>
+            </div>
+
+            <!-- Product Details -->
+            <div class="p-6 sm:p-8 flex flex-col justify-between">
+                <div>
+                    <span id="qv-category" class="text-xs font-semibold uppercase tracking-wider text-brand-600"></span>
+                    <h3 id="qv-title" class="font-serif text-2xl sm:text-3xl font-bold text-stone-900 mt-1 mb-2"></h3>
+                    <p id="qv-price" class="text-xl font-semibold text-stone-900 mb-4"></p>
+                    <p id="qv-description" class="text-stone-600 text-sm leading-relaxed mb-6"></p>
+                    
+                    <!-- Details / Specs -->
+                    <div class="border-t border-stone-200 pt-4 mb-6">
+                        <h4 class="text-xs font-semibold uppercase tracking-wider text-stone-400 mb-2">Highlights</h4>
+                        <ul id="qv-highlights" class="text-sm text-stone-600 space-y-1.5"></ul>
+                    </div>
+                </div>
+
+                <!-- Add to Cart Controls -->
+                <div class="flex items-center gap-3 pt-2">
+                    <div class="flex items-center border border-stone-300 rounded-full px-3 py-2">
+                        <button onclick="adjustQvQty(-1)" class="w-7 h-7 text-stone-500 hover:text-stone-900 flex items-center justify-center"><i class="fa-solid fa-minus text-xs"></i></button>
+                        <span id="qv-qty" class="w-8 text-center font-semibold text-sm">1</span>
+                        <button onclick="adjustQvQty(1)" class="w-7 h-7 text-stone-500 hover:text-stone-900 flex items-center justify-center"><i class="fa-solid fa-plus text-xs"></i></button>
+                    </div>
+                    <button id="qv-add-btn" class="flex-1 py-3.5 px-6 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-full transition-colors flex items-center justify-center gap-2 shadow-md">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                        <span>Add to Cart</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- SLIDE-OUT SHOPPING CART DRAWER             -->
+    <!-- ========================================== -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-stone-950/50 backdrop-blur-sm transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col z-10">
+            <!-- Drawer Header -->
+            <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-brand-600 text-lg"></i>
+                    <h2 class="font-serif text-xl font-bold text-stone-900">Your Cart</h2>
+                    <span id="drawer-count" class="text-xs bg-stone-100 text-stone-600 font-semibold px-2.5 py-0.5 rounded-full">0 items</span>
+                </div>
+                <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500 transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-5">
+                <!-- Rendered via JS -->
+            </div>
+
+            <!-- Cart Footer (Subtotal, Tax, Checkout Button) -->
+            <div id="cart-footer" class="border-t border-stone-200 p-6 bg-stone-50">
+                <div class="space-y-2 text-sm mb-4">
+                    <div class="flex justify-between text-stone-600">
+                        <span>Subtotal</span>
+                        <span id="cart-subtotal" class="font-medium text-stone-900">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-stone-600">
+                        <span>Estimated Tax (8%)</span>
+                        <span id="cart-tax" class="font-medium text-stone-900">$0.00</span>
+                    </div>
+                    <div class="flex justify-between text-stone-600">
+                        <span>Shipping</span>
+                        <span class="text-emerald-700 font-medium">Free</span>
+                    </div>
+                    <div class="border-t border-stone-200 pt-2.5 flex justify-between text-base font-bold text-stone-900">
+                        <span>Total</span>
+                        <span id="cart-total">$0.00</span>
+                    </div>
+                </div>
+                <button onclick="openCheckoutModal()" class="w-full py-3.5 px-6 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-full shadow-lg transition-all flex items-center justify-center gap-2">
+                    <span>Proceed to Checkout</span>
+                    <i class="fa-solid fa-arrow-right text-sm"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- CHECKOUT SIMULATION MODAL                  -->
+    <!-- ========================================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div onclick="closeCheckoutModal()" class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm"></div>
+        
+        <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl z-10 max-h-[90vh] overflow-y-auto">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full hover:bg-stone-100 flex items-center justify-center text-stone-500">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Checkout Form View -->
+            <div id="checkout-form-view">
+                <div class="mb-6">
+                    <span class="text-xs font-semibold uppercase tracking-wider text-brand-600">Express Checkout</span>
+                    <h3 class="font-serif text-2xl font-bold text-stone-900 mt-1">Complete Your Order</h3>
+                </div>
+
+                <form id="checkout-form" onsubmit="processOrder(event)" class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Full Name</label>
+                        <input type="text" required placeholder="Jane Doe" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:border-brand-500 focus:bg-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Email Address</label>
+                        <input type="email" required placeholder="jane@example.com" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:border-brand-500 focus:bg-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Shipping Address</label>
+                        <input type="text" required placeholder="742 Evergreen Terrace, Apt 4B" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:border-brand-500 focus:bg-white outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Card Number (Simulated)</label>
+                            <input type="text" required placeholder="•••• •••• •••• 4242" maxlength="19" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:border-brand-500 focus:bg-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-stone-600 mb-1.5">Exp / CVC</label>
+                            <input type="text" required placeholder="09/28 • 888" class="w-full px-4 py-2.5 bg-stone-50 border border-stone-300 rounded-xl text-sm focus:border-brand-500 focus:bg-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="bg-brand-50 border border-brand-200 rounded-2xl p-4 mt-4 flex justify-between items-center">
+                        <span class="text-sm font-medium text-stone-700">Total Amount Due</span>
+                        <span id="checkout-modal-total" class="text-xl font-bold text-brand-900">$0.00</span>
+                    </div>
+
+                    <button type="submit" id="submit-order-btn" class="w-full py-3.5 px-6 bg-brand-900 hover:bg-brand-800 text-white font-medium rounded-full shadow-lg transition-all mt-2">
+                        Pay & Place Order
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Confirmation View (Hidden initially) -->
+            <div id="checkout-success-view" class="hidden text-center py-6">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-stone-900 mb-2">Order Confirmed!</h3>
+                <p class="text-stone-600 text-sm mb-6">Thank you for supporting independent artisans. Your order <span id="order-number" class="font-semibold text-stone-900">#AC-8492</span> is being prepared.</p>
+                <button onclick="closeCheckoutModal()" class="px-8 py-3 bg-brand-900 text-white text-sm font-medium rounded-full hover:bg-brand-800 transition-colors">
+                    Continue Shopping
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC               -->
+    <!-- ========================================== -->
+    <script>
+        /**
+         * 1. PRODUCT CATALOG DATA
+         * Easily customize products, prices, categories, and images here.
+         */
+        const PRODUCTS = [
+            {
+                id: 1,
+                name: "Country Levain Sourdough",
+                category: "Bakery",
+                price: 9.50,
+                badge: "Baked Daily",
+                image: "https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=800&q=80",
+                description: "Naturally leavened for 36 hours using stone-milled organic heirloom wheat. Features a deeply caramelized, blistered crust and a custardy, open crumb.",
+                highlights: ["100% Organic Stone-Milled Flour", "36-Hour Cold Fermentation", "Zero Commercial Yeast"]
+            },
+            {
+                id: 2,
+                name: "Cardamom & Brown Butter Knot",
+                category: "Bakery",
+                price: 5.75,
+                badge: "Bestseller",
+                image: "https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80",
+                description: "Soft brioche dough braided with freshly ground Guatemalan green cardamom, cultured brown butter, and finished with a light citrus glaze.",
+                highlights: ["Freshly Ground Green Cardamom", "Cultured Normandy-Style Butter", "Best enjoyed warm"]
+            },
+            {
+                id: 3,
+                name: "Heavyweight Organic Linen Apron",
+                category: "Apparel",
+                price: 68.00,
+                badge: "Limited Run",
+                image: "https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80",
+                description: "Crafted from 240gsm European flax linen. Cross-back straps eliminate neck strain during long kitchen sessions or studio work.",
+                highlights: ["100% European Flax Linen", "Ergonomic Cross-Back Straps", "Deep Reinforced Utility Pockets"]
+            },
+            {
+                id: 4,
+                name: "Speckled Stoneware Pour-Over Set",
+                category: "Home & Lifestyle",
+                price: 54.00,
+                badge: "Hand-Thrown",
+                image: "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=800&q=80",
+                description: "Wheel-thrown by local ceramicists using iron-rich stoneware clay. Includes fluted dripper and matching 12oz carafe with raw clay base.",
+                highlights: ["Dishwasher & Microwave Safe", "Lead-Free Satin Matte Glaze", "Fits standard #02 paper filters"]
+            },
+            {
+                id: 5,
+                name: "Washed Waffle-Knit Lounge Tee",
+                category: "Apparel",
+                price: 48.00,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=800&q=80",
+                description: "Relaxed-fit crewneck made from garment-dyed organic cotton waffle weave. Breathable, textured, and pre-shrunk for everyday comfort.",
+                highlights: ["100% GOTS Certified Organic Cotton", "Garment-Dyed Earth Pigment", "Relaxed Unisex Fit"]
+            },
+            {
+                id: 6,
+                name: "Raw Wildflower & Thyme Honey",
+                category: "Pantry",
+                price: 22.00,
+                badge: "Small Batch",
+                image: "https://images.unsplash.com/photo-1587049352846-4a222e784d38?auto=format&fit=crop&w=800&q=80",
+                description: "Unfiltered, unheated raw honey harvested from high-meadow apiaries. Subtle herbal notes of wild thyme pair effortlessly with aged cheeses and toast.",
+                highlights: ["Unfiltered & Unpasteurized", "Single-Origin Apiary Harvest", "12 oz Reusable Glass Jar"]
+            },
+            {
+                id: 7,
+                name: "Hand-Dipped Beeswax Taper Pair",
+                category: "Home & Lifestyle",
+                price: 26.00,
+                badge: null,
+                image: "https://images.unsplash.com/photo-1603006905003-be475563bc59?auto=format&fit=crop&w=800&q=80",
+                description: "10-inch pure beeswax dinner tapers hand-dipped 25 times for a dripless, long-lasting burn with a subtle natural honey aroma.",
+                highlights: ["100% Pure Golden Beeswax", "Braided Cotton Wick", "10-Hour Burn Time per Candle"]
+            },
+            {
+                id: 8,
+                name: "Roasted Hazelnut & Sea Salt Tart",
+                category: "Bakery",
+                price: 14.00,
+                badge: "Seasonal",
+                image: "https://images.unsplash.com/photo-1519915028121-7d3463d20b13?auto=format&fit=crop&w=800&q=80",
+                description: "Crisp cocoa pâte sucrée shell filled with dark chocolate ganache, toasted Oregon hazelnuts, and flaky Maldon sea salt.",
+                highlights: ["70% Single-Origin Dark Chocolate", "Toasted Oregon Hazelnuts", "Finished with Maldon Sea Salt"]
+            }
+        ];
+
+        /**
+         * 2. APPLICATION STATE
+         */
+        let state = {
+            selectedCategory: 'All',
+            searchQuery: '',
+            cart: [], // Array of { product, quantity }
+            quickViewProduct: null,
+            quickViewQty: 1
+        };
+
+        const TAX_RATE = 0.08;
+
+        /**
+         * 3. INITIALIZATION
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCategoryFilters();
+            renderProducts();
+            updateCartUI();
+
+            // Search Listeners
+            const desktopSearch = document.getElementById('desktop-search');
+            const mobileSearch = document.getElementById('mobile-search');
+
+            const handleSearch = (e) => {
+                state.searchQuery = e.target.value.trim().toLowerCase();
+                desktopSearch.value = e.target.value;
+                mobileSearch.value = e.target.value;
+                renderProducts();
+            };
+
+            desktopSearch.addEventListener('input', handleSearch);
+            mobileSearch.addEventListener('input', handleSearch);
+        });
+
+        /**
+         * 4. FILTERING & CATALOG RENDERING
+         */
+        function renderCategoryFilters() {
+            const categories = ['All', ...new Set(PRODUCTS.map(p => p.category))];
+            const container = document.getElementById('category-filters');
+            
+            container.innerHTML = categories.map(cat => {
+                const isActive = state.selectedCategory === cat;
+                const activeClasses = isActive 
+                    ? 'bg-brand-900 text-white shadow-sm' 
+                    : 'bg-white text-stone-600 hover:bg-stone-100 border border-stone-200';
+                
+                return `
+                    <button onclick="filterByCategory('${cat}')" 
+                        class="px-4 py-2 rounded-full text-sm font-medium transition-all ${activeClasses}">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function filterByCategory(category) {
+            state.selectedCategory = category;
+            renderCategoryFilters();
+            renderProducts();
+            
+            // Smooth scroll if triggered from hero
+            const catalogEl = document.getElementById('catalog');
+            if (window.scrollY < catalogEl.offsetTop - 100) {
+                catalogEl.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function resetFilters() {
+            state.selectedCategory = 'All';
+            state.searchQuery = '';
+            document.getElementById('desktop-search').value = '';
+            document.getElementById('mobile-search').value = '';
+            renderCategoryFilters();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const emptyState = document.getElementById('empty-state');
+            const filterStatus = document.getElementById('filter-status');
+            const filterStatusText = document.getElementById('filter-status-text');
+
+            // Filter logic
+            const filtered = PRODUCTS.filter(product => {
+                const matchesCategory = state.selectedCategory === 'All' || product.category === state.selectedCategory;
+                const matchesSearch = product.name.toLowerCase().includes(state.searchQuery) || 
+                                      product.description.toLowerCase().includes(state.searchQuery) ||
+                                      product.category.toLowerCase().includes(state.searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            // Update filter status banner
+            if (state.selectedCategory !== 'All' || state.searchQuery !== '') {
+                filterStatus.classList.remove('hidden');
+                filterStatusText.textContent = `Showing ${filtered.length} result${filtered.length === 1 ? '' : 's'} ${state.selectedCategory !== 'All' ? `in "${state.selectedCategory}"` : ''} ${state.searchQuery ? `for "${state.searchQuery}"` : ''}`;
+            } else {
+                filterStatus.classList.add('hidden');
+            }
+
+            // Toggle empty state
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            // Render product cards
+            grid.innerHTML = filtered.map(product => `
+                <article class="group bg-white rounded-3xl border border-stone-200/80 overflow-hidden shadow-sm hover:shadow-xl hover:border-brand-200 transition-all duration-300 flex flex-col">
+                    <!-- Image Container -->
+                    <div class="relative aspect-[4/3] bg-stone-100 overflow-hidden cursor-pointer" onclick="openQuickView(${product.id})">
+                        <img src="${product.image}" alt="${product.name}" 
+                             onerror="this.src='https://placehold.co/600x450/f3eee7/4a3723?text=${encodeURIComponent(product.name)}'"
+                             class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        
+                        ${product.badge ? `
+                            <span class="absolute top-3.5 left-3.5 bg-white/95 backdrop-blur-sm text-stone-900 text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-sm">
+                                ${product.badge}
+                            </span>
+                        ` : ''}
+
+                        <!-- Quick View Overlay Button -->
+                        <button onclick="event.stopPropagation(); openQuickView(${product.id})" 
+                            class="absolute bottom-3.5 right-3.5 bg-white/95 hover:bg-brand-900 text-stone-800 hover:text-white px-3.5 py-2 rounded-full text-xs font-semibold shadow-md opacity-0 translate-y-2 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 flex items-center gap-1.5">
+                            <i class="fa-regular fa-eye"></i>
+                            <span>Quick View</span>
+                        </button>
+                    </div>
+
+                    <!-- Card Content -->
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-1">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-600">${product.category}</span>
+                                <span class="font-bold text-stone-900">$${product.price.toFixed(2)}</span>
+                            </div>
+                            <h3 onclick="openQuickView(${product.id})" class="font-serif text-lg font-bold text-stone-900 group-hover:text-brand-600 transition-colors cursor-pointer line-clamp-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-stone-500 text-xs mt-1.5 line-clamp-2 leading-relaxed">
+                                ${product.description}
+                            </p>
+                        </div>
+
+                        <div class="mt-5 pt-4 border-t border-stone-100">
+                            <button onclick="addToCart(${product.id}, 1)" 
+                                class="w-full py-2.5 px-4 bg-stone-100 hover:bg-brand-900 text-stone-800 hover:text-white font-medium text-sm rounded-full transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-plus text-xs"></i>
+                                <span>Add to Cart</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        /**
+         * 5. QUICK-VIEW MODAL LOGIC
+         */
+        function openQuickView(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            state.quickViewProduct = product;
+            state.quickViewQty = 1;
+
+            // Populate fields
+            const imgEl = document.getElementById('qv-image');
+            imgEl.src = product.image;
+            imgEl.alt = product.name;
+            imgEl.onerror = () => { imgEl.src = `https://placehold.co/600x600/f3eee7/4a3723?text=${encodeURIComponent(product.name)}`; };
+
+            const badgeEl = document.getElementById('qv-badge');
+            if (product.badge) {
+                badgeEl.textContent = product.badge;
+                badgeEl.classList.remove('hidden');
+            } else {
+                badgeEl.classList.add('hidden');
+            }
+
+            document.getElementById('qv-category').textContent = product.category;
+            document.getElementById('qv-title').textContent = product.name;
+            document.getElementById('qv-price').textContent = `$${product.price.toFixed(2)}`;
+            document.getElementById('qv-description').textContent = product.description;
+            document.getElementById('qv-qty').textContent = state.quickViewQty;
+
+            const highlightsEl = document.getElementById('qv-highlights');
+            highlightsEl.innerHTML = product.highlights.map(item => `
+                <li class="flex items-center gap-2">
+                    <i class="fa-solid fa-check text-brand-500 text-xs"></i>
+                    <span>${item}</span>
+                </li>
+            `).join('');
+
+            // Bind Add button
+            const addBtn = document.getElementById('qv-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id, state.quickViewQty);
+                closeQuickView();
+            };
+
+            // Show modal
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function adjustQvQty(delta) {
+            state.quickViewQty = Math.max(1, state.quickViewQty + delta);
+            document.getElementById('qv-qty').textContent = state.quickViewQty;
+        }
+
+        function closeQuickView() {
+            const modal = document.getElementById('quickview-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * 6. SHOPPING CART LOGIC
+         */
+        function addToCart(productId, quantity = 1) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = state.cart.findIndex(item => item.product.id === productId);
+            if (existingIndex > -1) {
+                state.cart[existingIndex].quantity += quantity;
+            } else {
+                state.cart.push({ product, quantity });
+            }
+
+            updateCartUI();
+            showToast(`Added ${quantity} × ${product.name} to cart`);
+        }
+
+        function updateCartQuantity(productId, delta) {
+            const index = state.cart.findIndex(item => item.product.id === productId);
+            if (index === -1) return;
+
+            const newQty = state.cart[index].quantity + delta;
+            if (newQty <= 0) {
+                state.cart.splice(index, 1);
+            } else {
+                state.cart[index].quantity = newQty;
+            }
+            updateCartUI();
+        }
+
+        function removeFromCart(productId) {
+            state.cart = state.cart.filter(item => item.product.id !== productId);
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const container = document.getElementById('cart-items-container');
+            const badge = document.getElementById('cart-badge');
+            const drawerCount = document.getElementById('drawer-count');
+            const cartFooter = document.getElementById('cart-footer');
+
+            const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+            badge.textContent = totalItems;
+            drawerCount.textContent = `${totalItems} item${totalItems === 1 ? '' : 's'}`;
+
+            // Subtle bounce animation on badge
+            badge.classList.add('scale-125');
+            setTimeout(() => badge.classList.remove('scale-125'), 200);
+
+            if (state.cart.length === 0) {
+                cartFooter.classList.add('hidden');
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 bg-stone-100 text-stone-400 rounded-full flex items-center justify-center mb-4 text-2xl">
+                            <i class="fa-solid fa-bag-shopping"></i>
+                        </div>
+                        <h3 class="font-serif text-lg font-bold text-stone-900 mb-1">Your cart is empty</h3>
+                        <p class="text-sm text-stone-500 max-w-xs mb-6">Explore our freshly baked goods, organic apparel, and stoneware to get started.</p>
+                        <button onclick="toggleCartDrawer(false)" class="px-6 py-2.5 bg-brand-900 text-white text-sm font-medium rounded-full hover:bg-brand-800 transition-colors">
+                            Browse Catalog
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            cartFooter.classList.remove('hidden');
+
+            // Render cart items
+            container.innerHTML = state.cart.map(({ product, quantity }) => `
+                <div class="flex gap-4 bg-white p-3 rounded-2xl border border-stone-100 shadow-sm">
+                    <img src="${product.image}" alt="${product.name}" 
+                         onerror="this.src='https://placehold.co/150x150/f3eee7/4a3723?text=Item'"
+                         class="w-20 h-20 rounded-xl object-cover bg-stone-100 flex-shrink-0">
+                    
+                    <div class="flex-1 flex flex-col justify-between">
+                        <div class="flex justify-between items-start gap-2">
+                            <div>
+                                <h4 class="font-serif font-bold text-sm text-stone-900 leading-snug">${product.name}</h4>
+                                <span class="text-xs text-stone-500">$${product.price.toFixed(2)} each</span>
+                            </div>
+                            <button onclick="removeFromCart(${product.id})" class="text-stone-400 hover:text-rose-600 transition-colors p-1" aria-label="Remove item">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between mt-2">
+                            <div class="flex items-center border border-stone-200 rounded-full px-2 py-0.5 bg-stone-50">
+                                <button onclick="updateCartQuantity(${product.id}, -1)" class="w-6 h-6 text-stone-500 hover:text-stone-900 flex items-center justify-center">
+                                    <i class="fa-solid fa-minus text-[10px]"></i>
+                                </button>
+                                <span class="w-6 text-center text-xs font-semibold">${quantity}</span>
+                                <button onclick="updateCartQuantity(${product.id}, 1)" class="w-6 h-6 text-stone-500 hover:text-stone-900 flex items-center justify-center">
+                                    <i class="fa-solid fa-plus text-[10px]"></i>
+                                </button>
+                            </div>
+                            <span class="font-bold text-sm text-stone-900">$${(product.price * quantity).toFixed(2)}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Calculate totals
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.product.price * item.quantity), 0);
+            const tax = subtotal * TAX_RATE;
+            const total = subtotal + tax;
+
+            document.getElementById('cart-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-tax').textContent = `$${tax.toFixed(2)}`;
+            document.getElementById('cart-total').textContent = `$${total.toFixed(2)}`;
+            document.getElementById('checkout-modal-total').textContent = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            if (open) {
+                drawer.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            } else {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        /**
+         * 7. CHECKOUT MODAL SIMULATION
+         */
+        function openCheckoutModal() {
+            toggleCartDrawer(false);
+            document.getElementById('checkout-form-view').classList.remove('hidden');
+            document.getElementById('checkout-success-view').classList.add('hidden');
+            
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function processOrder(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submit-order-btn');
+            const originalText = btn.innerHTML;
+            
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin mr-2"></i> Processing Payment...`;
+
+            setTimeout(() => {
+                // Generate random order reference
+                const randomOrder = '#AC-' + Math.floor(1000 + Math.random() * 9000);
+                document.getElementById('order-number').textContent = randomOrder;
+
+                // Clear cart & reset form
+                state.cart = [];
+                updateCartUI();
+                document.getElementById('checkout-form').reset();
+                
+                btn.disabled = false;
+                btn.innerHTML = originalText;
+
+                // Switch to success state
+                document.getElementById('checkout-form-view').classList.add('hidden');
+                document.getElementById('checkout-success-view').classList.remove('hidden');
+            }, 1100);
+        }
+
+        /**
+         * 8. TOAST NOTIFICATIONS
+         */
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-brand-900 text-white text-sm font-medium px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                <span>${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            // Animate in
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
